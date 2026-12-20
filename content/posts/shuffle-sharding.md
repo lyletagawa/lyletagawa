@@ -25,7 +25,7 @@ With shuffle-sharding the same eight workers produce `(8 * 7) / 2! = 28` distinc
 
 ## The maths scale combinatorially
 
-Route 53 runs this at a scale where the effect gets absurd. It uses 2,048 virtual name servers and assigns each hosted zone to a shard of four name servers{{< cite 3 "MacCárthaigh, Colm (2019). Workload Isolation Using Shuffle-Sharding. Amazon Builders' Library." >}}. The count of distinct four-server combinations is (2048 choose 4) = (2048 * 2047 * 2046 * 2045) / 4! = 730,862,190,080.
+Route 53 runs this at a scale where the effect gets absurd. It uses 2,048 virtual name servers and assigns each hosted zone to a shard of four name servers{{< cite 3 "MacCárthaigh, Colm (2019). Workload Isolation Using Shuffle-Sharding. Amazon Builders' Library." >}}. The count of distinct four-server combinations is `(2048 choose 4) = (2048 * 2047 * 2046 * 2045) / 4! = 730,862,190,080`.
 
 When the same 2,048 servers are cut into (regular) shards of four, you get 512. Shuffling them gets you 730 billion, enough for every hosted zone.
 
