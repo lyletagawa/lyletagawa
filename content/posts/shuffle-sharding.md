@@ -19,11 +19,11 @@ A volumetric DDoS attack floods one customer's DNS name servers with random labe
 
 Shuffle sharding gives each customer their own random handful of servers from a shared pool. Colm MacCárthaigh found the idea in Knuth's TAOCP 4F3{{< cite 1 "Knuth, Donald E. (2005). The Art of Computer Programming, Volume 4, Fascicle 3: Generating All Combinations and Partitions. Addison-Wesley." >}}. Colm's six-person team at Amazon was working out how Route 53 would survive DDoS attacks. Give every customer a unique set of four virtual name servers from a pool of about 2,000, and you minimize the impact from noisy neighbors{{< cite 2 "MacCárthaigh, Colm (2025). Comment on Donald Knuth's 2024 Christmas Lecture: Strong and Weak Components. Hacker News." >}}.
 
-As an example, split eight workers into four shards of two. When one customer receives requests that crash the server, both workers in that shard are affected (one in four customers).
+As a regular sharding example, split eight workers into four shards of two. When one customer receives requests that crash the server, both workers in that shard are affected (one in four customers).
 
 With shuffle-sharding the same eight workers produce `(8 * 7) / 2! = 28` distinct pairs{{< cite 3 "MacCárthaigh, Colm (2019). Workload Isolation Using Shuffle-Sharding. Amazon Builders' Library." >}}. By spreading customers across all 28, that one (crashing) customer now knocks out only one in 28, down from one in four.
 
-## The maths scales combinatorially
+## The maths scale combinatorially
 
 Route 53 runs this at a scale where the effect gets absurd. It uses 2,048 virtual name servers and assigns each hosted zone to a shard of four name servers{{< cite 3 "MacCárthaigh, Colm (2019). Workload Isolation Using Shuffle-Sharding. Amazon Builders' Library." >}}. The count of distinct four-server combinations is (2048 choose 4) = (2048 * 2047 * 2046 * 2045) / 4! = 730,862,190,080.
 
