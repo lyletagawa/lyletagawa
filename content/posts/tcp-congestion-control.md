@@ -16,9 +16,9 @@ draft: false
 
 In the fall of 1986, the network throughput between Van Jacobson's lab at Lawrence Berkeley Laboratory (then LBL, now LBNL) and UC Berkeley unexpectedly dropped from 32 Kbps to 40 bps{{< cite 1 "Jacobson, Van (1988). Congestion Avoidance and Control. SIGCOMM '88." >}}. It was the first of a series of "congestion collapses" on the Internet.
 
-Jacobson's observations triggered an investigation. He realized the senders had no idea when to slow down, so as the link filled they kept pushing and strangled it. TCP needed a way to feel the congestion and back off. He and Michael Karels (UC Berkeley) developed and experimented with versions of slow start, congestion avoidance, and fast retransmit algorithms, which were included in the TCP/IP stack of 4.3BSD-Tahoe in 1988{{< cite 1 "Jacobson, Van (1988). Congestion Avoidance and Control. SIGCOMM '88." >}}.
+Jacobson's observations triggered an investigation. He realized the TCP senders had no idea when to slow down, so as the link filled they kept pushing until it saturated. TCP needed a way to feel the congestion and back off. He and Michael Karels (UC Berkeley) developed and experimented with versions of slow start, congestion avoidance, and fast retransmit algorithms, which were included in the TCP/IP stack of 4.3BSD-Tahoe in 1988{{< cite 1 "Jacobson, Van (1988). Congestion Avoidance and Control. SIGCOMM '88." >}}.
 
-## What Is Congestion Control?
+## What is congestion control?
 
 `send window = min(cwnd, receiver window)` is the classic version that shipped with 4.3BSD-Tahoe.
 
@@ -28,23 +28,23 @@ The algorithm sends a little, ramps up quickly, and when it detects likely loss,
 
 4.3BSD-Reno was released in 1990, which added TCP fast recovery. After three duplicate ACKs, Reno keeps `cwnd` near the reduced level rather than dropping it to one MSS.
 
-## CUBIC Took Over
+## CUBIC takes over
 
 Reno's weakness shows up on long, high-bandwidth links. After a loss, Reno halves its `cwnd`, then increases it by about one MSS per RTT. A 10 Gbps transoceanic path with a 100ms RTT has about 86,000 MSS. After halving the `cwnd`, recovering 43,000 MSS would take about 70 minutes{{< cite 3 "Ha, Sangtae, Injong Rhee, and Lisong Xu (2008). CUBIC: A New TCP-Friendly High-Speed TCP Variant. ACM SIGOPS Operating Systems Review 42(5)." >}}.
 
-CUBIC replaces Reno's primarily linear congestion-avoidance growth with a cubic function of the time since the last congestion event. After reducing its window, it grows cautiously, flattens as it approaches the previous maximum window, and then accelerates after passing that previous maximum.{{< cite 3 "Ha, Sangtae, Injong Rhee, and Lisong Xu (2008). CUBIC: A New TCP-Friendly High-Speed TCP Variant. ACM SIGOPS Operating Systems Review 42(5)." >}}.
+CUBIC replaces Reno's primarily linear congestion-avoidance growth with a cubic function of the time since the last congestion event. After reducing its window, it grows quickly at first, flattens as it approaches the previous maximum window, and then accelerates after passing that previous maximum.{{< cite 3 "Ha, Sangtae, Injong Rhee, and Lisong Xu (2008). CUBIC: A New TCP-Friendly High-Speed TCP Variant. ACM SIGOPS Operating Systems Review 42(5)." >}}.
 
 CUBIC was selected as the linux 2.6.19 default TCP congestion-control algorithm in 2006. CUBIC later became the default in Apple and Microsoft TCP stacks.
 
 CUBIC still uses the same loss-based congestion-control model as Reno though. It increases its window until it observes packet loss. In networks with oversized buffers, queues can fill before packet loss is observed, causing bufferbloat (excessive delay caused by packets stuck in a large network buffer).
 
-## BBR Changed the Question
+## BBR changes the question
 
 Instead of relying primarily on packet loss, BBR (Bottleneck Bandwidth and Round-trip propagation time) builds a small model of the path that estimates the bandwidth bottleneck from the fastest observed delivery rate and the path's minimum RTT when the queue is empty. It then tries to keep the pipe full without fully filling the queue{{< cite 4 "Cardwell, Neal, et al. (2016). BBR: Congestion-Based Congestion Control. ACM Queue 14(5)." >}}.
 
 Around 2015, Google deployed BBR across their production networks, dogfooding it before publishing the algorithm in 2016. On Google’s B4 WAN, BBR achieved 2x-25x higher throughput than CUBIC, with a peak 133x improvement on one intercontinental path{{< cite 4 "Cardwell, Neal, et al. (2016). BBR: Congestion-Based Congestion Control. ACM Queue 14(5)." >}}.
 
-## What Actually Ships Today
+## What actually ships today
 
 Tahoe included fast retransmit (in 1988) and Reno added fast recovery (in 1990). NewReno refined Reno to survive several losses at once{{< cite 5 "Henderson, Tom, et al. (2012). The NewReno Modification to TCP's Fast Recovery Algorithm. RFC 6582." >}}. Today, "Reno" typically means NewReno.
 
@@ -56,7 +56,7 @@ BBR and RACK are configured as alternate, pluggable TCP stacks on FreeBSD. RACK-
 
 Windows and macOS still both default to CUBIC{{< cite 10 "Iyengar, Janardhan, et al. (2024). CUBIC for Fast and Long-Distance Networks. RFC 9438." >}}. Windows Server can be configured to use DCTCP (Data Center TCP) and ECN (explicit congestion notification){{< cite 11 "Microsoft (2024). Get-NetTCPSetting (NetTCPIP). PowerShell Documentation." >}}.
 
-## Where This Breaks Down
+## Where this breaks down
 
 Even on a strong wireless network, packets get lost to interference, which Reno and CUBIC detect as congestion{{< cite 4 "Cardwell, Neal, et al. (2016). BBR: Congestion-Based Congestion Control. ACM Queue 14(5)." >}}.
 
@@ -64,7 +64,7 @@ BBRv1 would crowd out loss-based flows such as CUBIC. BBRv2 (and v3) improved fa
 
 No single algorithm is best for every path. A datacenter with microsecond RTTs benefits from explicit signals, while a flaky cellular link is better served by BBR than a purely loss-based method{{< cite 12 "Alizadeh, Mohammad, et al. (2010). Data Center TCP (DCTCP). SIGCOMM '10." >}}.
 
-## Put It Into Practice
+## Put it into practice
 
 Most people don't tweak their TCP congestion algorithm, and that's fine. The defaults keep getting better over time.
 

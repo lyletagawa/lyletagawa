@@ -6,7 +6,7 @@ lastmod: 2026-08-08
 summary: "Distributed causation means complex failures have many causes spread across time, systems, and organizational boundaries. Fixing just one leaves the rest in place."
 tags: ["safety", "incidents", "resilience"]
 image: /images/distributed-causation.jpg
-draft: false
+draft: true
 ---
 
 ![Distributed causation means complex failures have many causes spread across time, systems, and organizational boundaries. Fixing just one leaves the rest in place.](/images/distributed-causation.jpg)

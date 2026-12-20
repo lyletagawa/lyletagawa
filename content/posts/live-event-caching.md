@@ -6,7 +6,7 @@ lastmod: 2026-08-08
 summary: "LRU caching evicts the segments live viewers need when they rewind. Netflix's patent US 12,621,504 B2 fixes this with segment age and distributed ownership, without bloating every edge server."
 tags: ["streaming", "caching", "cdn"]
 image: /images/live-event-caching.jpg
-draft: false
+draft: true
 ---
 
 ![LRU caching evicts the segments live viewers need when they rewind. Netflix's patent US 12,621,504 B2 fixes this with segment age and distributed ownership, without bloating every edge server.](/images/live-event-caching.jpg)

@@ -2,7 +2,7 @@
 title: "The Squirrel Threat Model"
 date: 2026-08-02
 publishdate: 2026-08-02
-lastmod: 2026-08-08
+lastmod: 2026-09-12
 summary: "Squirrels have shut down Nasdaq trading twice. Beavers, cows, and sharks have taken down networks too, but misconfiguration, sabotage, and copper theft cause far more damage than any animal ever has."
 tags: ["networking", "reliability", "incidents"]
 image: /images/wan-failures.jpg
@@ -14,56 +14,56 @@ draft: false
 
 ## The Squirrel Threat Model
 
-On December 9, 1987, a squirrel got into a power substation in Trumbull, Connecticut and shorted equipment that fed Nasdaq's data center. Trading halted for 82 minutes, and a Nasdaq official later estimated the outage kept more than 20 million shares from changing hands{{< cite 1 "UPI (1987). Power failure interrupts NASDAQ, hurts computer. UPI Archives, December 9, 1987." >}}.
+On December 9, 1987, a squirrel got into a power substation in Trumbull, Connecticut and shorted equipment that fed Nasdaq's data center. Trading halted for 82 minutes{{< cite 1 "UPI (1987). Power failure interrupts NASDAQ, hurts computer. UPI Archives, December 9, 1987." >}}, keeping an estimated 20 million shares from changing hands{{< cite 2 "Gilpin, Kenneth N. (1987). Stray Rodent Halts Nasdaq Computers. The New York Times, December 10, 1987." >}}.
 
-On August 2, 1994, it happened again. A different squirrel found its way into the same power substation and halted Nasdaq trading a second time. Trading resumed within 34 minutes{{< cite 2 "Neumann, Peter G., ed. (1994). Squirrels bring down NASDAQ. The RISKS Digest, Volume 16, Issue 30, August 2, 1994." >}}.
+On August 2, 1994, it happened again. A different squirrel found its way into the same power substation and halted Nasdaq trading a second time. Trading resumed within 34 minutes{{< cite 3 "Neumann, Peter G., ed. (1994). Squirrels bring down NASDAQ. The RISKS Digest, Volume 16, Issue 30, August 2, 1994." >}}.
 
 Somewhere there is a security budget built around nation-state actors and zero-day exploits. But a squirrel still took down the network underlying the US stock market.
 
-## Wildlife Outages
+## Wildlife outages
 
-**Squirrels.** John Inglis, a former deputy director of the National Security Agency, said on record that "the No. 1 threat experienced to date by the U.S. electrical grid is squirrels{{< cite 3 "Smithsonian Magazine (2015). Move Over Hackers, Squirrels Are the Power Grid's Greatest Foe." >}}." Before it stopped updating in 2021, Cyber Squirrel 1 logged more than 2,500 animal-caused power incidents, nearly half of them squirrels{{< cite 4 "Cyber Squirrel 1 (2021). cybersquirrel1.com." >}}.
+**Squirrels.** John Inglis, a former deputy director of the National Security Agency, said on record that "the No. 1 threat experienced to date by the U.S. electrical grid is squirrels{{< cite 4 "Smithsonian Magazine (2015). Move Over Hackers, Squirrels Are the Power Grid's Greatest Foe." >}}." Before it stopped updating in 2021, Cyber Squirrel 1 logged more than 2,500 animal-caused power incidents, nearly half of them squirrels{{< cite 5 "Cyber Squirrel 1 (2021). cybersquirrel1.com." >}}.
 
-**Beavers.** In April 2021, beavers in Tumbler Ridge, British Columbia, dug three feet down alongside a creek, chewed through a 4.5-inch protective conduit, and then chewed through the fiber cable inside it. About 900 people lost internet service for 36 hours. A Telus spokesperson called it "a bizarre and uniquely Canadian turn of events{{< cite 5 "CBC News (2022). For the second year in a row, a beaver is to blame for phone and internet outages in northern B.C." >}}." It happened again to the same region the following year.
+**Beavers.** In April 2021, beavers in Tumbler Ridge, British Columbia, dug three feet down alongside a creek, chewed through a 4.5-inch protective conduit, and then chewed through the fiber cable inside it. About 900 people lost internet service for 36 hours. A Telus spokesperson called it "a bizarre and uniquely Canadian turn of events{{< cite 6 "CBC News (2022). For the second year in a row, a beaver is to blame for phone and internet outages in northern B.C." >}}." It happened again to the same region the following year.
 
-**Cows.** In May 2020, Google's SVP of technical infrastructure, Urs Hölzle, live-tweeted an explanation for repeated short outages on a fiber path through Oregon. The fiber ran above ground along power poles, and a farmer had started grazing cattle nearby. Whenever a cow stepped on the fallen line, it bent enough to interrupt traffic{{< cite 6 "Hölzle, Urs (2020). Twitter/X post, May 21, 2020." >}}.
+**Cows.** In May 2020, Google's SVP of technical infrastructure, Urs Hölzle, live-tweeted an explanation for repeated short outages on a fiber path through Oregon. The fiber ran above ground along power poles, and a farmer had started grazing cattle nearby. Whenever a cow stepped on the fallen line, it bent enough to interrupt traffic{{< cite 7 "Hölzle, Urs (2020). Twitter/X post, May 21, 2020." >}}.
 
-**Sharks.** Bite marks turned up in an undersea data line off the Canary Islands in 1985. Google now wraps some shoreline cables in protective armor, but marine biologists and telecom engineers are blunt about the actual scale of the threat. "This is probably one of the biggest myths we see cited in the press{{< cite 7 "Marquez, Melissa Cristina (2020). Our Underwater World Is Full Of Cables, That Are Sometimes Attacked By Sharks. Forbes." >}}." Nearly all undersea cable damage comes from something far less exciting: ship anchors and fishing trawlers.
+**Sharks.** Bite marks turned up in an undersea data line off the Canary Islands in 1985. Google now wraps some shoreline cables in protective armor, but marine biologists and telecom engineers are blunt about the actual scale of the threat. "This is probably one of the biggest myths we see cited in the press{{< cite 8 "Marquez, Melissa Cristina (2020). Our Underwater World Is Full Of Cables, That Are Sometimes Attacked By Sharks. Forbes." >}}." Nearly all undersea cable damage comes from something far less exciting: ship anchors and fishing trawlers.
 
 None of the animal-caused outages come close to the damage humans do to their own networks (on purpose or by accident).
 
-## One Bad Command
+## One bad command
 
-On October 4, 2021, a Facebook engineer ran a routine command meant to check spare capacity on the company's backbone network. The command carried a bug, and a separate audit tool built to catch this kind of mistake had a bug of its own. The command took down every connection in Facebook's backbone{{< cite 8 "Meta Engineering (2021). More details about the October 4 outage." >}}.
+On October 4, 2021, a Facebook engineer ran a routine command meant to check spare capacity on the company's backbone network. The command took down every connection in Facebook's backbone. Audit controls had problems of their own and failed to catch the mistake{{< cite 9 "Meta Engineering (2021). More details about the October 4 outage." >}}.
 
-Facebook's DNS servers could no longer speak to their data centers and withdrew their own BGP route advertisements. That withdrawal made the DNS servers unreachable, even though the physical machines were fine. Facebook, Instagram, and WhatsApp disappeared from the internet for about six hours, and engineers even reportedly struggled to get into the affected buildings, since the badge readers ran on that same downed network{{< cite 8 "Meta Engineering (2021). More details about the October 4 outage." >}}.
+Facebook's DNS servers could no longer speak to their data centers and withdrew their own BGP route advertisements. That withdrawal made the DNS servers unreachable, even though the physical machines were fine. Facebook, Instagram, and WhatsApp disappeared from the internet for about six hours, and engineers even reportedly struggled to get into the affected buildings, since the badge readers ran on that same downed network{{< cite 9 "Meta Engineering (2021). More details about the October 4 outage." >}}.
 
-Other companies made the same mistake. In January 2017, an engineer at GitLab tried to fix a lagging secondary database, but triggered a destructive command against the primary production database by mistake. Though the command was terminated within two seconds, 300GB of production data had already been removed. Several backup mechanisms failed as well, forcing GitLab to restore from a snapshot from 6 hours prior{{< cite 9 "GitLab (2017). Postmortem of database outage of January 31. about.gitlab.com." >}}.
+Other companies made the same mistake. In January 2017, an engineer at GitLab tried to fix a lagging secondary database, but triggered a destructive command against the primary production database by mistake. Though the command was terminated within two seconds, 300GB of production data had already been removed. Several backup mechanisms failed as well, forcing GitLab to restore from a snapshot from 6 hours prior{{< cite 10 "GitLab (2017). Postmortem of database outage of January 31. about.gitlab.com." >}}.
 
-A month later, an AWS engineer mistyped a routine maintenance command against Amazon S3, and removed far more servers than intended. A large share of the internet was taken down, including Slack, DockerHub, and GitHub, for about four hours{{< cite 10 "Gremlin (2025). After the Retrospective: The 2017 Amazon S3 Outage. Gremlin Blog." >}}. Amazon's status dashboard couldn't update to tell customers what was happening, because it depended on the same system that had just failed{{< cite 11 "Amazon Web Services (2017). Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region. aws.amazon.com." >}}.
+A month later, an AWS engineer mistyped a routine maintenance command against Amazon S3, and removed far more servers than intended. A large share of the internet was taken down, including Slack, DockerHub, and GitHub, for about four hours{{< cite 11 "Gremlin (2025). After the Retrospective: The 2017 Amazon S3 Outage. Gremlin Blog." >}}. Amazon's status dashboard couldn't update to tell customers what was happening, because it depended on the same system that had just failed{{< cite 12 "Amazon Web Services (2017). Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region. aws.amazon.com." >}}.
 
 No squirrel has ever done that much damage in a single afternoon.
 
-## Criminal Mischief
+## Criminal mischief
 
-On December 25, 2024, the oil tanker Eagle-S dragged its anchor roughly 100 kilometers across the Baltic seabed, severing the Estlink-2 power cable and four telecom cables between Finland and Estonia. Finnish investigators later matched the seabed drag mark pattern to the ship's anchor. Eagle-S was flagged in the Cook Islands and found to be part of Russia's shadow fleet{{< cite 12 "NPR (2024). What to know about Finland, Russia's 'shadow fleet' and a severed undersea cable." >}}.
+On December 25, 2024, the oil tanker Eagle-S dragged its anchor roughly 100 kilometers across the Baltic seabed, severing the Estlink-2 power cable and four telecom cables between Finland and Estonia. Finnish investigators later matched the seabed drag mark pattern to the ship's anchor. Eagle-S was flagged in the Cook Islands and found to be part of Russia's shadow fleet{{< cite 13 "NPR (2024). What to know about Finland, Russia's 'shadow fleet' and a severed undersea cable." >}}.
 
-Estlink-2 stayed offline for nearly six months, and repairs cost an estimated 60 million euros. Finnish prosecutors charged the ship's officers with aggravated criminal mischief rather than deliberate sabotage{{< cite 12 "NPR (2024). What to know about Finland, Russia's 'shadow fleet' and a severed undersea cable." >}}. Several other Baltic cables have been severed the same way since 2023.
+Estlink-2 stayed offline for nearly six months, and repairs cost an estimated 60 million euros. Finnish prosecutors charged the ship's officers with aggravated criminal mischief rather than deliberate sabotage{{< cite 13 "NPR (2024). What to know about Finland, Russia's 'shadow fleet' and a severed undersea cable." >}}. Several other Baltic cables have been severed the same way since 2023.
 
-## Salvage Value
+## Salvage value
 
-On March 28, 2011, a 75-year-old woman scavenging for copper near Tbilisi struck a buried fiber-optic cable with her shovel. The cable carried most of Armenia's internet traffic, taking the country offline for hours, along with parts of Georgia and Azerbaijan{{< cite 13 "Parfitt, Tom (2011). Georgian woman cuts off web access to whole of Armenia. The Guardian, April 6, 2011." >}}.
+On March 28, 2011, a 75-year-old woman scavenging for copper near Tbilisi struck a buried fiber-optic cable with her shovel. The cable carried most of Armenia's internet traffic, taking the country offline for hours, along with parts of Georgia and Azerbaijan{{< cite 14 "Parfitt, Tom (2011). Georgian woman cuts off web access to whole of Armenia. The Guardian, April 6, 2011." >}}.
 
-Between June and December 2024, nearly 6,000 incidents of telecom theft (copper wire mostly) disrupted service for an estimated 1.5 million customers. A stolen spool of copper wire might fetch a few hundred dollars at a scrapyard. Lost productivity and disrupted access to emergency services was estimated to cost $38 million to $188 million{{< cite 14 "Lopez, Edward J. (2025). The Real Costs of Communications Outages due to Infrastructure Theft or Vandalism. NCTA." >}}.
+Between June and December 2024, nearly 6,000 incidents of telecom theft (copper wire mostly) disrupted service for an estimated 1.5 million customers. A stolen spool of copper wire might fetch a few hundred dollars at a scrapyard. Lost productivity and disrupted access to emergency services was estimated to cost $38 million to $188 million{{< cite 15 "Lopez, Edward J. (2025). The Real Costs of Communications Outages due to Infrastructure Theft or Vandalism. NCTA." >}}.
 
 
-## Where People Get This Wrong
+## Where people get this wrong
 
 A shark bite or a squirrel outage makes a good story. But wildlife-caused outages are not as significant as human error or human theft.
 
 Teams harden against dramatic, low-probability scenarios while a mistyped maintenance command or copper cable pulled out of a rural span is the far likelier way the network goes down.
 
-## Put It Into Practice
+## Put it into practice
 
 The squirrel makes a better story, but building for the boring failure is likely the smartest place to invest.
 
@@ -77,19 +77,20 @@ A command capable of disconnecting an entire backbone should never run without g
 
 <ol class="references">
   <li id="ref-1">UPI (1987). "Power failure interrupts NASDAQ, hurts computer." <em>UPI Archives</em>, December 9, 1987. <a href="https://www.upi.com/Archives/1987/12/09/Power-failure-interrupts-NASDAQ-hurts-computer/6430566024400/">https://www.upi.com/Archives/1987/12/09/Power-failure-interrupts-NASDAQ-hurts-computer/6430566024400/</a></li>
-  <li id="ref-2">Neumann, Peter G., ed. (1994). "Squirrels bring down NASDAQ." <em>The RISKS Digest</em>, Volume 16, Issue 30, August 2, 1994. <a href="https://catless.ncl.ac.uk/Risks/16/30">https://catless.ncl.ac.uk/Risks/16/30</a></li>
-  <li id="ref-3">Smithsonian Magazine (2015). "Move Over Hackers, Squirrels Are the Power Grid's Greatest Foe." <a href="https://www.smithsonianmag.com/smart-news/move-over-hackers-squirrels-power-grid-greatest-foe-180957834/">https://www.smithsonianmag.com/smart-news/move-over-hackers-squirrels-power-grid-greatest-foe-180957834/</a></li>
-  <li id="ref-4">Cyber Squirrel 1 (2021). <a href="https://www.cybersquirrel1.com/">https://www.cybersquirrel1.com/</a></li>
-  <li id="ref-5">CBC News (2022). "For the second year in a row, a beaver is to blame for phone and internet outages in northern B.C." <a href="https://www.cbc.ca/news/canada/british-columbia/beaver-bc-internet-outage-1.6483965">https://www.cbc.ca/news/canada/british-columbia/beaver-bc-internet-outage-1.6483965</a></li>
-  <li id="ref-6">Hölzle, Urs (2020). Twitter/X post, May 21, 2020. <a href="https://twitter.com/uhoelzle/status/1263333281891708929">https://twitter.com/uhoelzle/status/1263333281891708929</a></li>
-  <li id="ref-7">Marquez, Melissa Cristina (2020). "Our Underwater World Is Full Of Cables, That Are Sometimes Attacked By Sharks." <em>Forbes</em>. <a href="https://www.forbes.com/sites/melissacristinamarquez/2020/07/20/our-underwater-world-is-full-of-cables-that-are-sometimes-attacked-by-sharks/">https://www.forbes.com/sites/melissacristinamarquez/2020/07/20/our-underwater-world-is-full-of-cables-that-are-sometimes-attacked-by-sharks/</a></li>
-  <li id="ref-8">Meta Engineering (2021). "More details about the October 4 outage." <a href="https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/">https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/</a></li>
-  <li id="ref-9">GitLab (2017). "Postmortem of database outage of January 31." <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/">https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/</a></li>
-  <li id="ref-10">Gremlin (2025). "After the Retrospective: The 2017 Amazon S3 Outage." <em>Gremlin Blog</em>. <a href="https://www.gremlin.com/blog/the-2017-amazon-s-3-outage">https://www.gremlin.com/blog/the-2017-amazon-s-3-outage</a></li>
-  <li id="ref-11">Amazon Web Services (2017). "Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region." <a href="https://aws.amazon.com/message/41926/">https://aws.amazon.com/message/41926/</a></li>
-  <li id="ref-12">NPR (2024). "What to know about Finland, Russia's 'shadow fleet' and a severed undersea cable." <a href="https://www.npr.org/2024/12/31/nx-s1-5243302/finland-russia-severed-undersea-cable-shadow-fleet">https://www.npr.org/2024/12/31/nx-s1-5243302/finland-russia-severed-undersea-cable-shadow-fleet</a></li>
-  <li id="ref-13">Parfitt, Tom (2011). "Georgian woman cuts off web access to whole of Armenia." <em>The Guardian</em>, April 6, 2011. <a href="https://www.theguardian.com/world/2011/apr/06/georgian-woman-cuts-web-access">https://www.theguardian.com/world/2011/apr/06/georgian-woman-cuts-web-access</a></li>
-  <li id="ref-14">Lopez, Edward J. (2025). "The Real Costs of Communications Outages due to Infrastructure Theft or Vandalism." <em>NCTA</em>. <a href="https://www.ncta.com/wp-content/uploads/2025/10/Economic-Impact-Study_1001_2025.pdf">https://www.ncta.com/wp-content/uploads/2025/10/Economic-Impact-Study_1001_2025.pdf</a></li>
+  <li id="ref-2">Gilpin, Kenneth N. (1987). "Stray Rodent Halts Nasdaq Computers." <em>The New York Times</em>, December 10, 1987, p. 33. As reproduced in <a href="https://catless.ncl.ac.uk/risks/5/72">The RISKS Digest, Volume 5, Issue 72</a>.</li>
+  <li id="ref-3">Neumann, Peter G., ed. (1994). "Squirrels bring down NASDAQ." <em>The RISKS Digest</em>, Volume 16, Issue 30, August 2, 1994. <a href="https://catless.ncl.ac.uk/Risks/16/30">https://catless.ncl.ac.uk/Risks/16/30</a></li>
+  <li id="ref-4">Smithsonian Magazine (2015). "Move Over Hackers, Squirrels Are the Power Grid's Greatest Foe." <a href="https://www.smithsonianmag.com/smart-news/move-over-hackers-squirrels-power-grid-greatest-foe-180957834/">https://www.smithsonianmag.com/smart-news/move-over-hackers-squirrels-power-grid-greatest-foe-180957834/</a></li>
+  <li id="ref-5">Cyber Squirrel 1 (2021). <a href="https://www.cybersquirrel1.com/">https://www.cybersquirrel1.com/</a></li>
+  <li id="ref-6">CBC News (2022). "For the second year in a row, a beaver is to blame for phone and internet outages in northern B.C." <a href="https://www.cbc.ca/news/canada/british-columbia/beaver-bc-internet-outage-1.6483965">https://www.cbc.ca/news/canada/british-columbia/beaver-bc-internet-outage-1.6483965</a></li>
+  <li id="ref-7">Hölzle, Urs (2020). Twitter/X post, May 21, 2020. <a href="https://twitter.com/uhoelzle/status/1263333281891708929">https://twitter.com/uhoelzle/status/1263333281891708929</a></li>
+  <li id="ref-8">Marquez, Melissa Cristina (2020). "Our Underwater World Is Full Of Cables, That Are Sometimes Attacked By Sharks." <em>Forbes</em>. <a href="https://www.forbes.com/sites/melissacristinamarquez/2020/07/20/our-underwater-world-is-full-of-cables-that-are-sometimes-attacked-by-sharks/">https://www.forbes.com/sites/melissacristinamarquez/2020/07/20/our-underwater-world-is-full-of-cables-that-are-sometimes-attacked-by-sharks/</a></li>
+  <li id="ref-9">Meta Engineering (2021). "More details about the October 4 outage." <a href="https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/">https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/</a></li>
+  <li id="ref-10">GitLab (2017). "Postmortem of database outage of January 31." <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/">https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/</a></li>
+  <li id="ref-11">Gremlin (2025). "After the Retrospective: The 2017 Amazon S3 Outage." <em>Gremlin Blog</em>. <a href="https://www.gremlin.com/blog/the-2017-amazon-s-3-outage">https://www.gremlin.com/blog/the-2017-amazon-s-3-outage</a></li>
+  <li id="ref-12">Amazon Web Services (2017). "Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region." <a href="https://aws.amazon.com/message/41926/">https://aws.amazon.com/message/41926/</a></li>
+  <li id="ref-13">NPR (2024). "What to know about Finland, Russia's 'shadow fleet' and a severed undersea cable." <a href="https://www.npr.org/2024/12/31/nx-s1-5243302/finland-russia-severed-undersea-cable-shadow-fleet">https://www.npr.org/2024/12/31/nx-s1-5243302/finland-russia-severed-undersea-cable-shadow-fleet</a></li>
+  <li id="ref-14">Parfitt, Tom (2011). "Georgian woman cuts off web access to whole of Armenia." <em>The Guardian</em>, April 6, 2011. <a href="https://www.theguardian.com/world/2011/apr/06/georgian-woman-cuts-web-access">https://www.theguardian.com/world/2011/apr/06/georgian-woman-cuts-web-access</a></li>
+  <li id="ref-15">Lopez, Edward J. (2025). "The Real Costs of Communications Outages due to Infrastructure Theft or Vandalism." <em>NCTA</em>. <a href="https://www.ncta.com/wp-content/uploads/2025/10/Economic-Impact-Study_1001_2025.pdf">https://www.ncta.com/wp-content/uploads/2025/10/Economic-Impact-Study_1001_2025.pdf</a></li>
 </ol>
 
 ---
@@ -106,7 +107,7 @@ A raccoon touching live equipment inside a New Jersey substation before dawn in 
 
 ## Changelog
 
-**2026-09-06** Fixed the Eagle-S/Estlink-2 dates.  
+**2026-09-12** Fixed the Nasdaq squirrel citations (again), and the Eagle-S/Estlink-2 dates.  
 **2026-08-08** Fixed the Nasdaq squirrel citations.  
 **2026-08-05** Added the copper-scavenging anecdote, corrected the cow citation to Hölzle's original tweet.  
 **2026-08-02** Initial release.  

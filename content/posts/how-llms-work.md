@@ -6,7 +6,7 @@ lastmod: 2026-08-02
 summary: "Working notes on how LLMs train and generate text. Probably mostly right, certainly incomplete."
 tags: ["ai", "architecture", "learning"]
 image: /images/how-llms-work.jpg
-draft: false
+draft: true
 ---
 
 ![Working notes on how LLMs train and generate text. Probably mostly right, certainly incomplete.](/images/how-llms-work.jpg)
